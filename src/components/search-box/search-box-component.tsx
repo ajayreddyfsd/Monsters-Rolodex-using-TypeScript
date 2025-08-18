@@ -9,7 +9,7 @@
 // export default SearchBox;
 
 //! tsx code
-import { ChangeEvent } from "react";
+import { ChangeEvent } from "react"; //$ like we have the types for different types of data. we have this type for DOM events
 import "./search-box-styles.css";
 
 //! defining a custom type by name - SearchBoxProps
