@@ -42,6 +42,9 @@
 // export default App
 
 //! tsx code
+//! useState for local component memory
+//! useEffect for side things
+//! changeEvent is the react component, we use it when we wanna handle events
 import { useState, useEffect, ChangeEvent } from "react";
 
 import CardList from "./components/card-list/card-list-component";
@@ -58,9 +61,11 @@ export type Monster = {
 
 const App = () => {
   const [searchField, setSearchField] = useState("");
-  const [monsters, setMonsters] = useState<Monster[]>([]);
+  const [monsters, setMonsters] = useState<Monster[]>([]); //! type is an array of monsters. and the default is an empty array
   const [filteredMonsters, setFilterMonsters] = useState(monsters);
 
+  //! getting the data and setting the "monsters" state variable
+  //! activated when the component is mounted
   useEffect(() => {
     const fetchUsers = async () => {
       const users = await getData<Monster[]>(
@@ -69,9 +74,11 @@ const App = () => {
       setMonsters(users);
     };
 
-    fetchUsers();
+    fetchUsers(); //! calls the above func which is inside the useEffect()
   }, []);
 
+  //! this side effect gets activated when there is a change in monsters-array or when there is a change in the searchField
+  //! and the sets the "filteredMonsters" state variable accordingly
   useEffect(() => {
     const newFilteredMonsters = monsters.filter((monster) => {
       return monster.name.toLocaleLowerCase().includes(searchField);
@@ -80,6 +87,10 @@ const App = () => {
     setFilterMonsters(newFilteredMonsters);
   }, [monsters, searchField]);
 
+  //! what is this doing
+  //! it is simply and continuously taking the input that the user is typing inside the search box
+  //! and updating the "searchField" state var accordingly
+  //! and as soon as that state-var is updated, the 2nd useEffect triggers and updates the "filteredMonsters" state-var
   const onSearchChange = (event: ChangeEvent<HTMLInputElement>): void => {
     const searchFieldString = event.target.value.toLocaleLowerCase();
     setSearchField(searchFieldString);
@@ -94,7 +105,7 @@ const App = () => {
         onChangeHandler={onSearchChange}
         placeholder="search monsters"
       />
-      <CardList monsters={filteredMonsters} />
+      <CardList displayMonsters={filteredMonsters} />
     </div>
   );
 };
